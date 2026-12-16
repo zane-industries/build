@@ -46,7 +46,7 @@ jobs:
             DESKTOP_ENVIRONMENT=""; DESKTOP_TIER=""
           fi
           ./compile.sh build \
-            BOARD=x96q-ba301141v41 \
+            BOARD=x96q \
             BRANCH=current \
             RELEASE=trixie \
             BUILD_DESKTOP="${BUILD_DESKTOP}" \
