@@ -1,0 +1,16 @@
+# Allwinner H313 quad core, 2GB LPDDR3, 16GB eMMC, 100M Ethernet (AC200), XR819 WiFi TV box
+# Custom variant for PCB BA301_141 V4.1 20244: X-Powers AXP806 PMIC (not AXP313A),
+# SK hynix-class LPDDR3 600 MT/s (stock dram_para1 timing), XRadio XR819 (CONFIG_XRADIO=m in kernel).
+BOARD_NAME="X96Q BA301_141 V4.1 (AXP806 LPDDR3)"
+BOARD_VENDOR="allwinner"
+BOARDFAMILY="sun50iw9"
+BOARD_MAINTAINER="custom-ba301141v41"
+INTRODUCED="2020"
+BOOTCONFIG="x96q_lpddr3_defconfig"
+BOOT_LOGO="desktop"
+KERNEL_TARGET="current"
+KERNEL_TEST_TARGET="current"
+FORCE_BOOTSCRIPT_UPDATE="yes"
+OVERLAY_PREFIX="sun50i-h616"
+CPUMIN=480000
+CPUMAX=1344000

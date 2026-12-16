@@ -1,0 +1,65 @@
+name: "Build X96Q BA301_141 V4.1 custom image"
+
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: "Image variant"
+        type: choice
+        required: true
+        default: minimal
+        options:
+          - minimal
+          - desktop
+
+jobs:
+  build:
+    name: "Build Armbian image (x96q-ba301141v41)"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout (patched armbian/build fork)
+        uses: actions/checkout@v4
+
+      - name: Free disk space on runner
+        uses: descriptinc/free-disk-space@1b4b157593c6801212a2ed488c205e0a810b4592
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
+      - name: Install build requirements
+        run: |
+          sudo ./compile.sh requirements
+          sudo chown -R $USER:$USER .
+
+      - name: Build image
+        run: |
+          if [ "${{ inputs.variant }}" = "desktop" ]; then
+            BUILD_DESKTOP="yes"; BUILD_MINIMAL="no"
+            DESKTOP_ENVIRONMENT="xfce"; DESKTOP_TIER="mid"
+          else
+            BUILD_DESKTOP="no"; BUILD_MINIMAL="yes"
+            DESKTOP_ENVIRONMENT=""; DESKTOP_TIER=""
+          fi
+          ./compile.sh build \
+            BOARD=x96q-ba301141v41 \
+            BRANCH=current \
+            RELEASE=trixie \
+            BUILD_DESKTOP="${BUILD_DESKTOP}" \
+            BUILD_MINIMAL="${BUILD_MINIMAL}" \
+            DESKTOP_ENVIRONMENT="${DESKTOP_ENVIRONMENT}" \
+            DESKTOP_TIER="${DESKTOP_TIER}" \
+            KERNEL_CONFIGURE=no \
+            EXPERT=yes \
+            COMPRESS_OUTPUTIMAGE="img,xz,sha"
+
+      - name: Upload image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: x96q-ba301141v41-${{ inputs.variant }}
+          path: output/images/*
+          if-no-files-found: error

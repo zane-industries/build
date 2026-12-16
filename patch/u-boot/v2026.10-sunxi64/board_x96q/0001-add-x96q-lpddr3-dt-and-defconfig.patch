@@ -29,8 +29,8 @@ index 0000000..1111111
 +#include <dt-bindings/leds/common.h>
 +
 +/ {
-+	model = "hechuang,x96q LPDDR3";
-+	compatible = "hechuang,x96-q", "allwinner,sun50i-h616";
++	model = "X96Q BA301_141 V4.1 LPDDR3 AXP806";
++	compatible = "amediatech,x96q-ba301141v41", "allwinner,sun50i-h616";
 +
 +	aliases {
 +		mmc0 = &mmc0;
@@ -65,41 +65,41 @@ index 0000000..1111111
 +};
 +
 +&cpu0 {
-+	cpu-supply = <&reg_dcdc2>;
++	cpu-supply = <&reg_dcdca>;
 +	status = "okay";
 +};
 +
 +&cpu1 {
-+	cpu-supply = <&reg_dcdc2>;
++	cpu-supply = <&reg_dcdca>;
 +	status = "okay";
 +};
 +
 +&cpu2 {
-+	cpu-supply = <&reg_dcdc2>;
++	cpu-supply = <&reg_dcdca>;
 +	status = "okay";
 +};
 +
 +&cpu3 {
-+	cpu-supply = <&reg_dcdc2>;
++	cpu-supply = <&reg_dcdca>;
 +	status = "okay";
 +};
 +
 +&mmc0 {
-+	vmmc-supply = <&reg_dldo2>;
++	vmmc-supply = <&reg_aldo1>;
 +	broken-cd;
 +	bus-width = <4>;
 +	status = "okay";
 +};
 +
 +&mmc1 {
-+	vmmc-supply = <&reg_dldo2>;
++	vmmc-supply = <&reg_aldo1>;
 +	broken-cd;
 +	bus-width = <4>;
 +	status = "okay";
 +};
 +
 +&mmc2 {
-+	vmmc-supply = <&reg_dldo2>;
++	vmmc-supply = <&reg_aldo1>;
 +	bus-width = <8>;
 +	non-removable;
 +	cap-mmc-hw-reset;
@@ -109,45 +109,45 @@ index 0000000..1111111
 +&r_i2c {
 +	status = "okay";
 +
-+	axp313a: pmic@36 {
-+		compatible = "x-powers,axp313a";
++	axp806: pmic@36 {
++		compatible = "x-powers,axp305", "x-powers,axp805", "x-powers,axp806";
 +		reg = <0x36>;
 +		wakeup-source;
 +
 +		regulators {
-+			reg_dcdc1: dcdc1 {
++			reg_dcdca: dcdca {
 +				regulator-always-on;
 +				regulator-min-microvolt = <1160000>;
 +				regulator-max-microvolt = <1160000>;
 +				regulator-name = "vdd-cpu";
 +			};
 +
-+			reg_dcdc2: dcdc2 {
++			reg_dcdcc: dcdcc {
 +				regulator-always-on;
 +				regulator-min-microvolt = <1160000>;
 +				regulator-max-microvolt = <1160000>;
 +				regulator-name = "vdd-gpu-sys";
 +			};
 +
-+			reg_dcdc3: dcdc3 {
++			reg_dcdcd: dcdcd {
 +				regulator-always-on;
 +				regulator-min-microvolt = <1200000>;
 +				regulator-max-microvolt = <1200000>;
 +				regulator-name = "vdd-dram";
 +			};
 +
-+			reg_aldo1: ldo1 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-sys";
-+			};
-+
-+			reg_dldo2: ldo2 {
++			reg_aldo1: aldo1 {
 +				regulator-always-on;
 +				regulator-min-microvolt = <3300000>;
 +				regulator-max-microvolt = <3300000>;
 +				regulator-name = "vcc3v3-ext";
++			};
++
++			reg_bldo1: bldo1 {
++				regulator-always-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-name = "vcc1v8";
 +			};
 +		};
 +	};
@@ -176,7 +176,7 @@ index 0000000..2222222
 +CONFIG_DRAM_SUNXI_ODT_EN=0x00000001
 +CONFIG_DRAM_SUNXI_TPR0=0x0
 +CONFIG_DRAM_SUNXI_TPR2=0x00000000
-+CONFIG_DRAM_SUNXI_TPR6=0x33808080
++CONFIG_DRAM_SUNXI_TPR6=0x2fa88080
 +CONFIG_DRAM_SUNXI_TPR10=0x002f3359
 +CONFIG_DRAM_SUNXI_TPR11=0xaa889967
 +CONFIG_DRAM_SUNXI_TPR12=0xeeee8979
@@ -191,7 +191,7 @@ index 0000000..2222222
 +CONFIG_SUPPORT_EMMC_BOOT=y
 +CONFIG_PHY_REALTEK=y
 +CONFIG_SUN8I_EMAC=y
-+CONFIG_AXP313_POWER=y
++CONFIG_AXP305_POWER=y
 +CONFIG_USB_EHCI_HCD=y
 +CONFIG_USB_OHCI_HCD=y
 +CONFIG_USB_MUSB_GADGET=y
