@@ -10,6 +10,7 @@ on:
         default: minimal
         options:
           - minimal
+          - server
           - desktop
 
 jobs:
@@ -41,6 +42,9 @@ jobs:
           if [ "${{ inputs.variant }}" = "desktop" ]; then
             BUILD_DESKTOP="yes"; BUILD_MINIMAL="no"
             DESKTOP_ENVIRONMENT="xfce"; DESKTOP_TIER="mid"
+          elif [ "${{ inputs.variant }}" = "server" ]; then
+            BUILD_DESKTOP="no"; BUILD_MINIMAL="no"
+            DESKTOP_ENVIRONMENT=""; DESKTOP_TIER=""
           else
             BUILD_DESKTOP="no"; BUILD_MINIMAL="yes"
             DESKTOP_ENVIRONMENT=""; DESKTOP_TIER=""

@@ -158,6 +158,7 @@
 	pinctrl-0 = <&rmii_pins>;
 	phy-mode = "rmii";
 	phy-handle = <&ac200_ephy>;
+	local-mac-address = [90 0e b3 47 37 77]; /* stock eth MAC */
 	allwinner,rx-delay-ps = <3100>;
 	allwinner,tx-delay-ps = <700>;
 	status = "okay";
